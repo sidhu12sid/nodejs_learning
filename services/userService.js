@@ -20,6 +20,10 @@ const registerUser = async (data) => {
             throw new Error('User Already Exists');
         }
 
+        if (!utils.validatePassword(data.password)) {
+            throw new Error('Password must contain minimum 8 characters, uppercase, lowercase, number and special character');
+        }
+
         const user = await userModel.create({
             firstName: data?.firstname,
             lastName: data?.lastname,
