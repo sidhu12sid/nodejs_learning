@@ -1,0 +1,39 @@
+const userModel = require('../models/User');
+const utils = require('../utils/basicUtils')
+
+const registerUser = async (data) => {
+    try {
+
+        const validator = require('validator');
+
+        if (!validator.isEmail(data.email)) {
+            throw new Error('Invalid Email');
+        }
+        //checking the existing user
+        const userExist = await userModel.findOne({
+            email: data.email
+        })
+
+        if (userExist) {
+            throw new Error('User Already Exists');
+        }
+
+        const user = await userModel.create({
+            firstName: data?.firstname,
+            lastName: data?.lastname,
+            email: data.email,
+            phoneNumber: data.phonenumber,
+            password: utils.hashPassword(data.password),
+            otp: utils.generateOtp(),
+            otpExpiry: Date.now() + 10 * 60 * 1000,
+        });
+        return user;
+    }
+    catch (err) {
+        throw new Error(err.msessage);
+    }
+}
+
+module.exports = {
+    registerUser
+};
