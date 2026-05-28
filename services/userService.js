@@ -1,5 +1,7 @@
 const userModel = require('../models/User');
-const utils = require('../utils/basicUtils')
+const utils = require('../utils/basicUtils');
+const sendMail = require('../utils/sendEmail');
+
 
 const registerUser = async (data) => {
     try {
@@ -27,6 +29,10 @@ const registerUser = async (data) => {
             otp: utils.generateOtp(),
             otpExpiry: Date.now() + 10 * 60 * 1000,
         });
+
+        if(user){
+            sendMail.sendOTPEmail(data.email, user.otp);
+        }
         return user;
     }
     catch (err) {
