@@ -7,7 +7,7 @@ const sendOtpMail = async (email, otp) => {
         let htmlTemplate = fs.readFileSync(
             path.join(
                 __dirname,
-                '/mailtemplates/otpverificationTemplate.html'
+                './mailtemplates/otpverificationTemplate.html'
             ),
             'utf8'
         )
@@ -17,7 +17,7 @@ const sendOtpMail = async (email, otp) => {
             otp
         );
 
-        const transporter = nodemailer.createTransport({
+        const transporter = nodeMailer.createTransport({
 
             service: 'gmail',
 
@@ -47,4 +47,6 @@ const sendOtpMail = async (email, otp) => {
     }
 }
 
-module.exports = sendOTPEmail;
+module.exports = {
+    sendOtpMail
+};

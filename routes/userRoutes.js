@@ -3,4 +3,6 @@ const router = express.Router();
 
 const userController = require('../controllers/userController');
 
-router.post('/register-user');
+router.post('/register-user',userController.register);
+
+module.exports = router;

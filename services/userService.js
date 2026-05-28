@@ -25,18 +25,18 @@ const registerUser = async (data) => {
             lastName: data?.lastname,
             email: data.email,
             phoneNumber: data.phonenumber,
-            password: utils.hashPassword(data.password),
+            password: await utils.hashPassword(data.password),
             otp: utils.generateOtp(),
             otpExpiry: Date.now() + 10 * 60 * 1000,
         });
 
         if(user){
-            sendMail.sendOTPEmail(data.email, user.otp);
+           await sendMail.sendOtpMail(data.email, user.otp);
         }
         return user;
     }
     catch (err) {
-        throw new Error(err.msessage);
+        throw new Error(err.message);
     }
 }
 
